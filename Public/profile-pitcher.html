@@ -1,0 +1,285 @@
+<html>
+
+<head>
+    <title> Index Page</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700,800&display=swap"
+        rel="stylesheet">
+
+
+    <script>
+        function preview(pic, event) {
+            pic.src = URL.createObjectURL(event.target.files[0]);
+        }
+
+        $(document).ready(function () {
+            $("#btnSearch").click(function () {
+                var Email = $("#txtEmail").val();
+                var obj = {
+                    type: "get",
+                    url: "/search",
+                    data: {
+                        email: Email,
+                    }
+                }
+
+                $.ajax(obj).done(function (table) {
+                    $("#txtName").val(table[0].name);
+                    $("#txtCont").val(table[0].contact);
+                    $("#txtAdr").val(table[0].address);
+                    $("#txtCity").val(table[0].city);
+                    $("#txtCategory").val(table[0].category);
+                    $("#txtCompany").val(table[0].companysite);
+                    $("#txtEstd").val(table[0].estd);
+                    $("#txtDetail").val(table[0].productdetail);
+                    $("#txtRevenue").val(table[0].revenue);
+                    $("#txtMargin").val(table[0].gmargin);
+                    $("#txtIdproof").val(table[0].id);
+                    $("#txtInfo").val(table[0].info);
+                    $("#pic_preview").attr("src", "uploads/" + table[0].proofpic);
+                    $("#hdn").val(table[0].proofpic);
+
+                }).fail(function (stress) {
+                    alert(stress);
+                })
+            });
+        });
+
+    </script>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar"
+        style="position: fixed;width: 100%;top: 0;">
+        <div class="container">
+            <a class="navbar-brand" href=""><span class="flaticon-pawprint-1 mr-2"></span> Pitcher Profile </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="fa fa-bars"></span> Menu
+            </button>
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link"> HOME </a></li>
+                    <li class="nav-item"><a href="dash-client.html" class="nav-link"> DashBoard </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-3 ">
+        <form method="post" enctype="multipart/form-data" class="row g-3">
+            <input type="hidden" id="hdn" name="hdnn">
+            <div class="col-md-9 " aria-labelledby="profilePage">
+                <label for="txtEmail" class="form-label" style="margin-top:90px;"> Email Id </label>
+                <input type="email" class="form-control" id="txtEmail" name="Email" placeholder="name@example.com"
+                    required style="height: 50px;">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-primary" type="button" id="btnSearch"
+                    style="margin-top:130px;margin-left: 50px;"> Search
+                </button>
+            </div>
+
+            <div class="col-md-6">
+                <label for="txtName" class="form-label"> Name </label>
+                <input type="text" class="form-control" id="txtName" name="Name" required style="height: 50px;">
+            </div>
+
+            <div class="col-md-6">
+                <label for="txtContact" class="form-label"> Contact Number </label>
+                <input type="text" class="form-control" id="txtCont" name="Contact" required style="height: 50px;">
+            </div>
+
+            <div class="col-md-9">
+                <label for="inputCity" class="form-label">Address</label>
+                <input type="text" class="form-control" id="txtAdr" name="Address" placeholder="1234 Main St." required
+                    style="height: 50px;">
+
+            </div>
+
+            <div class="col-md-3">
+                <label for="inputCity" class="form-label">City</label>
+                <input type="text" class="form-control" id="txtCity" name="City" required style="height: 50px;">
+
+            </div>
+
+            <div class="col-md-4">
+                <label for="txtCategory" class="form-label"> category</label>
+                <select id="txtCategory" class="form-control" name="state" required style="height: 50px;">
+                    <option value="Technical">Technical</option>
+                    <option value="Industrial">Industrial</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value=""></option>= 
+                    <option value=""></option>
+                    <option value=""></option>
+                    <option value=""></option>
+                    <option value=""></option>
+                    <option value=""></option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="inputPin" class="form-label"> Company/Site </label>
+                <input type="text" class="form-control" id="txtCompany" name="Company" required style="height: 50px;">
+            </div>
+
+            <div class="col-md-4">
+                <label for="inputPin" class="form-label"> Estd. </label>
+                <input type="text" class="form-control" id="txtEstd" name="Estd" required style="height: 50px;">
+            </div>
+
+            <div class="col-md-12">
+                <label for="txtInfo" class="form-label">Product Details</label>
+                <div>
+                    <textarea class="form-control" placeholder="Write Product Details Here" id="txtDetail"
+                        name="Details"></textarea>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="proofName" class="form-label"> Revenue </label>
+                <input type="text" name="Revenue" class="form-control" id="txtRevenue" style="height: 50px;">
+            </div>
+
+            <div class="col-md-6">
+                <label for="proofName" class="form-label"> Gross Margin </label>
+                <input type="text" name="Gmargin" class="form-control" id="txtMargin" style="height: 50px;">
+            </div>
+
+            <div class="col-md-4">
+                <label for="inputState" class="form-label"> Idproof</label>
+                <input type="text" class="form-control" id="txtIdproof" name="proofList" list="ProofName" required
+                    style="height: 50px;">
+                <datalist id="ProofName">
+                    <option value="Aadhar Card">Aadhar Card</option>
+                    <option value="Pan Card">Pan Card</option>
+                    <option value="Voter Card">Voter Card </option>
+                    <option value="Licence">Licence</option>
+                </datalist>
+            </div>
+
+
+            <div class="col-md-4">
+                <label for="proofName" class="form-label"> Proof Pic </label>
+                <input type="file" name="id" class="form-control" id="txtIdproof" onchange="preview(pic_preview,event)"
+                    style="height: 50px;">
+            </div>
+
+            <div class="col-md-4">
+                <img src="" width="100" height="100" id="pic_preview" alt="">
+            </div>
+
+            <div class="col-md-12">
+                <label for="txtInfo" class="form-label">Other Information</label>
+                <div>
+                    <textarea class="form-control" placeholder="Leave Other Information" id="txtInfo"
+                        name="info"></textarea>
+                </div>
+            </div>
+
+            <div class="col-4 offset-md-2">
+                <button class="btn btn-primary" type="submit" formaction="/profile-save"> Submit </button>
+            </div>
+
+            <div class="col-4 offset-md-2">
+                <button class="btn btn-primary" type="submit" formaction="/profile-edit"> Update </button>
+            </div>
+        </form>
+
+    </div>
+
+    <div class="extraapace" style="height:50px"></div>
+
+   <!--<footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                    <h2 class="footer-heading">Petcare</h2>
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                    <ul class="ftco-footer-social p-0">
+                        <li class="ftco-animate"><a href="#" data-toggle="tooltip" data-placement="top"
+                                title="Twitter"><span class="fa fa-twitter"></span></a></li>
+                        <li class="ftco-animate"><a href="#" data-toggle="tooltip" data-placement="top"
+                                title="Facebook"><span class="fa fa-facebook"></span></a></li>
+                        <li class="ftco-animate"><a href="#" data-toggle="tooltip" data-placement="top"
+                                title="Instagram"><span class="fa fa-instagram"></span></a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                    <h2 class="footer-heading">Location</h2>
+                    <div class="block-21 mb-4 d-flex">
+                        <a class="img mr-4 rounded">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3447.8807337916064!2d74.95013941511905!3d30.21195128182175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391732a4f07278a9%3A0x4a0d6293513f98ce!2sBanglore%20Computer%20Education!5e0!3m2!1sen!2sin!4v1673849575769!5m2!1sen!2sin"
+                                width="200" height="130" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
+                    <h2 class="footer-heading">Have a Questions?</h2>
+                    <div class="block-23 mb-3">
+                        <ul>
+                            <li><span class="icon fa fa-map"></span><span class="text">Bathinda</span></li>
+                            <li><a href="#"><span class="icon fa fa-phone"></span><span
+                                        class="text">+91-62807-38720</span></a></li>
+                            <li><a href="#"><span class="icon fa fa-paper-plane"></span><span
+                                        class="text">vishalibansal47@gmail</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-12 text-center">
+
+                    <br>
+                    <p class="copyright">
+
+                        Copyright &copy;
+                        <script>document.write(new Date().getFullYear());</script> All rights reserved
+
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg></div>!-->
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/jquery.timepicker.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

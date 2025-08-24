@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&family=Poppins:wght@100;300;600&family=Raleway:wght@100;300;400;500;600;700;800&display=swap");
+*
+{
+    margin: 0px;
+    padding: 0px;
+    /* background-color: lightpink; */
+    font-family: "Poppins"; 
+    box-sizing: border-box;
+    
+}
+body
+{
+     background-color: rgb(193, 226, 239);
+     text-align: center;
+     background-image: linear-gradient(to right,rgb(42, 47, 116),rgb(119, 157, 240));
+}
+.board
+{
+   /* border-color: black; */
+    width: 300px;
+   height: 350px;
+   padding: 2rem , 1rem;
+   /* background: bisque; */
+   background-color: white;
+   border-radius: 20px;
+   text-align: center;
+   box-shadow: 0px,25px,25px,0px;
+   margin-left: 450px;
+   margin-top: 80px;
+   float: left;
+}
+.terms
+{
+margin-top: 0.2rem;
+/* margin-bottom: ; */
+}
+.terms input
+{
+    height: 1em;
+    width: 1em;
+    cursor: pointer;
+}
+.terms label
+{
+    font-size: 0.8em ;
+}
+.terms a
+{
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+.member
+{
+    font-size: 0.8rem;
+    padding-bottom: 10px;
+    margin-top: 10px;
+    color: rgb(rgb(77, 74, 74));
+}
+.member a
+{
+    text-decoration: none;
+    font-size: 1rem;
+    
+}
+h2
+{
+    color: rgb(0, 0, 0);
+    margin-bottom: 10px;
+    font-size: 2rem;
+    margin-top: 10px;
+}
+form input
+{
+    width: 92%;
+    padding: 12px 20px;
+    margin-bottom: 7px;
+    border: 1px solid white;
+    border-radius: 20px;
+    background-color: #e4e4e4;
+    color: black;
+
+}
+button
+{
+    font-size: 1rem;
+    padding: 10px ;
+    outline: black;
+    border: black;
+    border-radius: 20px;
+    width: 80%;
+    background-color: rgb(117, 127, 201);
+    margin-top: 10px;
+}
+button:hover
+{
+    background-color: rgb(17,107, 143,0.80);
+}
+input:focus
+{
+    border: 1px solid rgb(192.192,192) ;
+}
+.crossbtn
+{
+    width: 10px;
+    height: 10px;
+    margin-left: 5px;
+    float: right;
+    margin-right: 10px;
+    margin-top: 10px;
+    display: inline;
+    
+}
+.btn-close
+{
+   
+   float: right;
+}
+
+.ok{
+    background-color: greenyellow;
+}
+.not-ok{
+    background-color: red;
+}

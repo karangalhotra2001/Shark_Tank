@@ -1,0 +1,159 @@
+<html>
+
+<head>
+    <title>Manager User</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700,800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="js/angular.min.js"></script>
+    
+    <script>
+        var mymodule = angular.module("itsModule", []);
+        mymodule.controller("itsController", function ($scope, $http) {
+            //-------------------------------------------------------
+            $scope.userArray=[];
+            $scope.showUsers = function () {
+                var url="/show-all-Shark";
+                $http.get(url).then(fxOk, fxNotOk);
+                function fxOk(response) {
+                    $scope.userArray = response.data;
+                }
+                function fxNotOk(response) {
+                    alert(response.data);
+                }
+            };
+        });
+    </script>
+</head>
+
+<body style="background:linear-gradient(45deg, rgb(36, 16, 87),rgb(59, 39, 150));" ng-app="itsModule" ng-controller="itsController">
+
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" style="background:linear-gradient(45deg, rgb(36, 16, 87),rgb(154, 152, 162));" id="ftco-navbar"
+        style="position: fixed;width: 100%;top: 0;">
+        <div class="container">
+            <a class="navbar-brand" href=""><span class="flaticon-pawprint-1 mr-2"></span>All Sharks</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="fa fa-bars"></span> Menu
+            </button>
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                 <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a href="dash-admin.html" class="nav-link">DASHBOARD</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="extra bg-danger"></div>
+
+    <div class="container mt-3">
+        <div class="row">
+            <center>
+                <input type="button" value="Show All Sharks" class="btn btn-success" ng-click="showUsers();"
+                    style="margin-top:80px;">
+            </center>
+        </div>
+
+
+        <div class="row">
+            <table class="table table-primary table-striped mt-3  col-md-12" border="1">
+                <tr align="center">
+                    <th>Pic</th>
+                    <th>Email</th>
+                    <th>F.Name</th>
+                    <th>L.Name</th>
+                    <th>D.O.B</th>
+                    <th>Address</th>
+                    <th>Contact</th>
+                    <th>City</th>
+                    <th>Domain/Fields</th>
+                    <th>Company</th>
+                    <th>No. Of Investments</th>
+                    <th>In Companies</th>
+                    <th>Other Information</th>
+                </tr>
+
+                <tr ng-repeat="row in userArray" align="center">
+            
+                    <td>
+                        <img src="uploads/{{row.ppic}}" alt="" width="100" height="100">
+                    </td>
+
+                    <td>
+                        {{row.email}}
+                    </td>
+
+                    <td>
+                        {{row.name}}
+                    </td>
+
+                    <td>
+                        {{row.lname}}
+                    </td>
+
+                    <td>
+                        {{row.dob}}
+                    </td>
+
+                    <td>
+                        {{row.address}}
+                    </td>
+
+                    <td>
+                        {{row.contact}}
+                    </td>
+
+                    <td>
+                        {{row.city}}
+                    </td>
+
+                    <td>
+                        {{row.fields}}
+                    </td>
+
+                    <td>
+                        {{row.company}}
+                    </td>
+
+                    <td>
+                        {{row.investmentno}}
+                    </td>
+
+                    <td>
+                        {{row.incompanies}}
+                    </td>
+
+                    <td>
+                        {{row.info}}
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/jquery.timepicker.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

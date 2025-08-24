@@ -1,0 +1,57 @@
+.navbar
+{
+    background-image: linear-gradient(to right,rgb(42, 47, 116),rgb(119, 157, 240) );
+    height: 60px;
+}
+.fs
+{
+    margin-left: 500px;
+    color: rgb(255, 246, 228)!important ;
+    /* text-size-adjust: 50px; */
+    /* text-size-adjust: var(50px); */
+}
+.sb
+{
+    width: 150px;
+    margin-top: 100px;
+    margin-left: 50px;
+    color: rgb(42, 47, 116)!important;
+}
+.form-select
+{
+    margin-top: 10px;
+}
+.sbi
+{
+    width: 200px;
+    margin-top: 100px;
+    margin-left: 50px;
+    color: rgb(42, 47, 116)!important;
+    
+}
+.city
+{
+    width: 200px;
+    margin-top: 100px;
+    margin-left: 50px;
+    color: rgb(42, 47, 116)!important;
+    
+    
+}
+.btn2
+{
+    width: 100px;
+    height: 30px;
+    border: 1px;
+    background-color: antiquewhite;
+    margin-top: 100px;
+    margin-left: 500px;
+    border: 1px solid black;
+    
+}
+/* .container
+{
+    display: flex;
+    gap: 20px;
+    row-gap: 50px;
+} */

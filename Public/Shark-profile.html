@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
+<link rel="stylesheet" href="style/pp.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<script>
+  function doPrev(refFile, prevImg) {
+      console.log("Entered");
+      const [file] = refFile.files
+      if (file) {
+          prevImg.src = URL.createObjectURL(file)
+      }
+  }
+  function doShow(x){
+    document.querySelector("#txtDomain").value += x[x.selectedIndex].text + ',';
+  }
+</script>
+<title>Document</title>
+</head>
+<body>
+    <div class="container rounded bg-white mt-5 mb-5" style="background-color: beige">
+      <form method="post" enctype="multipart/form-data">
+        <div class="row">
+            <!-- <div class="col-md-3 border-right">
+              <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+                <img class="rounded-circle mt-5" width="150px" src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg">
+                <span class="text-black-50">edogaru@mail.com.my</span>
+                <span> </span>
+              </div> -->
+           </div>
+           <div class="col-md-5 border-right">
+              <div class="p-3 py-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <center><h2>SHARK PROFILE</h2></center>
+                </div>
+                <div class="row mt-2">
+                  <div class="col-md-12">
+                    <label class="labels">Name</label>
+                    <input type="text" class="form-control" placeholder="name" name="sname" value="Karan">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">Email</label>
+                    <input type="text" class="form-control" name="semail" placeholder="email" value="karan@gmail.com">
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-12">
+                    <label class="labels">Mobile Number</label>
+                    <input type="text" class="form-control" placeholder="phone number" name="smob" value="7888842004">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">Address</label>
+                    <input type="text" class="form-control" placeholder="address" name="sadd" value="NFL">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">City</label>
+                    <input type="text" class="form-control" placeholder="city" name="scity" value="Bathinda">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">Date of Birth</label>
+                    <input type="date" class="form-control" name="sdob">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">Company</label>
+                    <input type="text" class="form-control" placeholder="company" name="scompany" value="">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">No. of Investments</label>
+                    <input type="text" class="form-control" placeholder="noi" name="snoi" value="">
+                  </div>
+                  <div class="col-md-12">
+                    <label class="labels">In companies</label>
+                    <input type="text" class="form-control" placeholder="companies" name="sic" value="">
+                  </div> 
+                  <div class="col-md-12">
+                    <label class="labels">Other info</label>
+                    <input type="text" class="form-control" placeholder="sinfo" name="pgm" value="">
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-6">
+                    <label class="labels">Domain</label><br>
+                    <select multiple id="listBox" ondblclick="doShow(this)"> 
+                      <option value="list1">Food</option>
+                      <option value="list2">Electronics</option>
+                      <option value="list3">Technology</option>
+                      <option value="list4">Pharmacy</option>
+                      <option value="list5">Cosmetics</option>
+                      <option value="list6">Toys</option>
+                      <option value="list7">UPI</option>
+                      <option value="list8">NGO</option>
+                      <option value="list9">Recycling</option>
+                  </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="labels">+*</label>
+                    <input type="text" readonly class="form-control" name="stext" id="txtDomain">
+                  </div>
+                </div><br><br>
+                <div class="mt-5 text-center">
+                    <button type="submit" class="btn btn-primary profile-button" formaction="/save-profile">Save Profile</button>
+                    <button type="submit" class="btn btn-primary profile-button" formaction="/update-profile">Update Profile</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 py-5"><br><br><br>
+             <br>
+                <div class="col-md-12">
+                  <label class="labels">Profile Pic</label>
+                  <input type="file" class="form-control" name="pproof" onchange="doPrev(this,imag)">
+                </div><br>
+                <div class="col-md-12"><br>
+                  <img src="" style="height: 100px; width: 100px;" id="imag" >
+                </div>
+              </div>
+            </div>
+          </div>
+      </form>
+    </div>
+</body>
+</html>
